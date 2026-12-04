@@ -1,0 +1,9 @@
+# Local research data and caches (never commit Reddit user data or API keys)
+data/
+cache/
+.env
+.venv/
+.pytest_cache/
+__pycache__/
+*.pyc
+.DS_Store

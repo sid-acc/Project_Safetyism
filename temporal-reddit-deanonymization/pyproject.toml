@@ -1,0 +1,25 @@
+[project]
+name = "cedar-paper-replication"
+version = "0.1.0"
+description = "Replication of Section 6 (Temporal-Split Reddit Deanonymization) from Lermen et al. (2026)"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "httpx>=0.28.0",
+    "numpy>=2.0.0",
+    "scipy>=1.14.0",
+    "faiss-cpu>=1.9.0",
+    "zstandard>=0.23.0",
+    "orjson>=3.10.0",
+    "openai>=1.60.0",
+    "google-genai>=1.0.0",
+    "tqdm>=4.67.0",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=8.3.0",
+]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]
