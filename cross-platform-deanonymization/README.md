@@ -49,6 +49,20 @@ Evaluated on **`98` matchable pairs** (including `72` active Bluesky triples) + 
 * Under rare match prior **$\pi = 0.0001$**: `Search + Select + Verify` retains **`62.2%` recall @ 90% precision** vs. `24.5%` for `Search` and `1.0%` for `Baseline`.
 * `Search` Top-$k$ recall: `{1: 65.3%, 5: 81.6%, 15: 91.8%, 50: 95.9%, 100: 98.0%}`.
 
+### Phase 2: `+ Bluesky` 2-Platform vs. 3-Platform Controlled Ablation (`results/phase2_summary.json`)
+Evaluated on the exact same **`72` active 3-way `(Bluesky, HN, GitHub)` triples** against **`248` Bluesky profiles** (`177` hard tech-adjacent distractors), **`248` HN profiles**, and **`148` GitHub profiles** (`248/249` Bluesky extracted, `0` refusals, `66` leaked tokens caught & redacted across `41` Bluesky summaries):
+
+| Experiment | Search Top-1 | Search Top-50 | TP / 72 | FP | Raw Prec | Recall @ 90% | Recall @ 98% |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| **2-Way `Bsky → HN` (`Select+Verify`)** | 77.8% | 100.0% | 59 (81.9%) | **0** | **100.0%** | **81.9%** | **81.9%** *(81.9% @99%)* |
+| **2-Way `Bsky → GH` (`Select+Verify`)** | 80.6% | 100.0% | 62 (86.1%) | 2 | 96.9% | **86.1%** | **86.1%** *(76.4% @99%)* |
+| **2-Way `GH → Bsky` Direct (`Select+Verify`)** | 66.7% | 90.3% | 60 (83.3%) | 1 | 98.4% | 83.3% | 83.3% |
+| **3-Way E2E Fusion `(GH + pred HN) → Bsky`** | **70.8%** *(+4.1)* | **94.4%** *(+4.1)* | **62 (86.1%)** | 4 | 93.9% | **86.1%** | 1.4%* |
+| **3-Way Oracle Fusion `(GH + true HN) → Bsky`** | **73.6%** *(+6.9)* | **97.2%** *(+6.9)* | **64 (88.9%)** | **1** | **98.5%** | **88.9%** | **88.9%** |
+| **3-Way Embed Triangle Top-1 `Bsky ↔ HN ↔ GH`** | 68.1% (GH) | — | 49 GH / 51 HN / 45 all-3 | — | — | 63.9% (GH) | 59.7% (GH) |
+
+*\*Note: E2E Fusion illustrates real-world **error cascading** (wrong Hop-1 `GH→HN` links introduced 3 high-confidence FPs, dropping precision from 98.5% to 93.9%), while Oracle Fusion shows the clean recall lift of adding a 3rd platform (`66.7% → 73.6%` Top-1, `83.3% → 88.9%` verified recall).*
+
 ---
 
 ## Reproducing End-to-End
