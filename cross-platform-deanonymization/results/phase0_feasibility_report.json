@@ -1,0 +1,38 @@
+{
+  "funnel": {
+    "hn_total_fetched": 35000,
+    "hn_active": 23866,
+    "hn_to_github_valid": 935,
+    "hn_to_github_active": 898,
+    "hn_to_github_rate_of_active_hn_pct": 3.92
+  },
+  "third_platform_overlap_among_hn_gh": {
+    "bluesky_triples_total": 104,
+    "bluesky_triples_active": 74,
+    "bluesky_yield_pct_of_hn_gh": 11.12,
+    "bluesky_active_yield_pct_of_hn_gh": 7.91,
+    "mastodon_triples_total": 140,
+    "mastodon_yield_pct_of_hn_gh": 14.97,
+    "twitter_x_triples_total": 292,
+    "twitter_x_yield_pct_of_hn_gh": 31.23,
+    "bluesky_discovery_paths": {
+      "hn->github->bluesky": 64,
+      "hn->both": 38,
+      "hn->bluesky->github": 2
+    }
+  },
+  "bluesky_quality": {
+    "median_total_posts": 166.5,
+    "median_sample_non_url_prose": 32.0,
+    "mean_github_promo_ratio": 0.029
+  },
+  "handle_reuse": {
+    "exact_hn_github_reuse_pct": 60.3,
+    "bluesky_prefix_reuse_pct": 59.6
+  },
+  "extrapolation": {
+    "active_hn_needed_for_100_active_bsky_triples": 32251,
+    "phase1_hn_gh_ready": true,
+    "phase2_bsky_gate_passed_now": true
+  }
+}
