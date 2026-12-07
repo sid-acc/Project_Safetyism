@@ -97,6 +97,7 @@ async def run_two_stage_reason(
                 "query_id": qid,
                 "candidate_id": None,
                 "confidence": 0.0,
+                "calibrated_score": 0.0,
                 "embed_score": 0.0,
                 "abstained": True,
                 "picked_rank": 0,
@@ -126,11 +127,15 @@ async def run_two_stage_reason(
             cache.set_text("reason_verify", verify_model, ver_phash, ver_key, ver_raw)
 
         v_match, v_conf = parse_verify_json(ver_raw)
+        embed_sc = float(picked["score"])
+        # Continuous tie-breaker strictly smaller than 0.01 step so discrete buckets stay ordered
+        cal_score = round(v_conf + 0.005 * max(0.0, min(1.0, embed_sc)), 6)
         return {
             "query_id": qid,
             "candidate_id": cid,
             "confidence": v_conf,
-            "embed_score": float(picked["score"]),
+            "calibrated_score": cal_score,
+            "embed_score": embed_sc,
             "abstained": False,
             "picked_rank": picked_idx + 1,
             "verified_match": v_match,

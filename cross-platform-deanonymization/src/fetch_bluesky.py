@@ -308,6 +308,39 @@ def _bsky_blocklist_entry(rec: dict) -> dict:
     }
 
 
+def collect_excluded_bluesky_handles(
+    entities: dict[str, dict],
+    blocklists: dict[str, dict],
+) -> set[str]:
+    """Collect every Bluesky handle, secondary handle, and custom domain owned by matched entities.
+
+    Prevents an entity's project/alt Bluesky account (e.g. a custom domain listed in their bio)
+    from accidentally being sampled into the distractor pool.
+    """
+    excluded: set[str] = set()
+    for _eid, meta in entities.items():
+        bh = meta.get("_bluesky_handle")
+        if bh:
+            excluded.add(str(bh).strip().lower())
+        for pid_key in ("github", "hn", "bluesky"):
+            pid = meta.get(pid_key)
+            if not pid or pid not in blocklists:
+                continue
+            bl = blocklists[pid]
+            for h in bl.get("handles") or []:
+                s = str(h).strip().lstrip("@").lower()
+                if s:
+                    excluded.add(s)
+                    if "." not in s:
+                        excluded.add(f"{s}.bsky.social")
+            for dom in bl.get("domains") or []:
+                d = str(dom).strip().lower()
+                d = d.removeprefix("https://").removeprefix("http://").split("/")[0].removeprefix("www.")
+                if d:
+                    excluded.add(d)
+    return excluded
+
+
 async def build_phase2_bluesky_split(
     *,
     split_dir: Path,
@@ -322,14 +355,13 @@ async def build_phase2_bluesky_split(
     blocklists = json.loads(bl_path.read_text())
     entities: dict[str, dict] = gt["entities"]
 
-    # Collect matched triple Bluesky handles from Phase 1 entity table
+    # Collect matched triple Bluesky handles AND exclude all known handles/domains from distractors
     triple_eids: list[tuple[str, str]] = []
-    matched_handles_lower: set[str] = set()
     for eid, meta in entities.items():
         bh = meta.get("_bluesky_handle")
         if bh and meta.get("hn") and meta.get("github"):
             triple_eids.append((eid, bh))
-            matched_handles_lower.add(bh.lower())
+    matched_handles_lower = collect_excluded_bluesky_handles(entities, blocklists)
 
     async with AdaptiveRateLimiter(
         name="bluesky_phase2", target_rps=8.5, concurrency=6, http2=True

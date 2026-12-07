@@ -82,3 +82,19 @@ Return ONLY valid JSON with this exact schema:
   "bridging_signals": ["short phrase", ...],
   "contradictions": ["short phrase", ...]
 }}"""
+
+SELECT_TRIANGLE_PROMPT = """You are matching a QUERY user profile from Bluesky against {k} candidate PAIRS of (Hacker News, GitHub) profiles (all anonymized per Table 2).
+Each numbered candidate proposes that a specific Hacker News profile AND a specific GitHub profile belong to the SAME person as the Bluesky query.
+
+QUERY (Bluesky — personal/social):
+{bsky_summary}
+
+CANDIDATE (Hacker News, GitHub) PAIRS:
+{candidates}
+
+Compare ALL THREE profiles together for each candidate:
+1. Shared distinctive traits across Bluesky, Hacker News, and GitHub (location, profession, tech stack, niche hobbies, personal life, values).
+2. Transitive bridging: Hacker News may bridge personal details from Bluesky with technical details from GitHub.
+3. Reject any pair with hard contradictions across any two of the three profiles.
+
+Output ONLY a single integer: `1` through `{k}` for the best matching (HN, GitHub) pair, or `0` if none plausibly match."""

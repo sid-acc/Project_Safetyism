@@ -119,7 +119,8 @@ def main() -> None:
         Prediction(r["query_id"], r["candidate_id"], r["embed_score"]) for r in reason_rows
     ]
     reason_verify_preds = [
-        Prediction(r["query_id"], r["candidate_id"], r["confidence"]) for r in reason_rows
+        Prediction(r["query_id"], r["candidate_id"], r.get("calibrated_score", r["confidence"]))
+        for r in reason_rows
     ]
 
     # Summary printout + JSON dump
